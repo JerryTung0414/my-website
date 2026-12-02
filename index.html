@@ -7,7 +7,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
     body { background-color: #f3f6fb; color: #333; display: flex; min-height: 100vh; }
     @media screen {
-      html { zoom: 0.88; }
+      html { zoom: 0.8; }
     }
     #legal-admin-root { display: flex; min-height: 100vh; width: 100%; background-color: #f3f6fb; color: #333; }
     
@@ -52,7 +52,7 @@
     .field-group label { font-size: 12px; font-weight: 600; color: #475569; }
     .field-group input, .field-group select { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 13px; color: #334155; }
     .radio-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-    .radio-wrap label { font-size: 13px; color: #334155; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+    .radio-wrap label { font-size: 13px; color: #334155; display: flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
 
     /* 右側預覽區 */
     .preview-pane { flex: 1; background: #cbd5e1; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; min-height: 850px; box-shadow: 0 4px 16px rgba(0,0,0,0.03); overflow-x: auto; }
@@ -323,15 +323,105 @@
     #pay-page-2 .pay-pre.pay-pre-foot { line-height: 36pt; margin-top: 10pt; }
 
     /* 列印相關 */
-    @media screen and (max-width: 1100px) {
-      #view-cert-editor .split-container { flex-direction: column; }
-      #view-cert-editor .editor-pane, #view-cert-editor .preview-pane { width: 100%; }
+    .nav-toggle, .nav-backdrop { display: none; }
+
+    @media screen and (max-width: 900px) {
+      html { zoom: 0.88; }
+      .nav-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+      .nav-toggle span {
+        display: block;
+        height: 2px;
+        border-radius: 2px;
+        background: #1e293b;
+        transition: transform .2s ease, opacity .2s ease;
+      }
+      body.nav-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      body.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+      body.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .nav-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.38);
+        z-index: 30;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s ease;
+      }
+      body.nav-open .nav-backdrop { opacity: 1; pointer-events: auto; }
+      body.nav-open { overflow: hidden; }
+      body { overflow-x: hidden; }
+      .sidebar {
+        position: fixed;
+        z-index: 40;
+        top: 0;
+        left: 0;
+        width: min(280px, 86vw);
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        border-radius: 0 18px 18px 0;
+        transform: translateX(-105%);
+        transition: transform .22s ease;
+      }
+      body.nav-open .sidebar { transform: translateX(0); }
+      .nav-item { min-height: 44px; }
+      #legal-admin-root { display: block; }
+      .main { width: 100%; padding: 8px 12px 28px; }
+      .top-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        justify-content: flex-start;
+        gap: 10px;
+        align-items: center;
+        margin: 0 -12px 12px;
+        padding: 8px 12px 10px;
+        background: #f3f6fb;
+      }
+      .page-title { min-width: 0; }
+      .page-title h2 { font-size: 18px; line-height: 1.35; }
+      .page-title p { font-size: 12px; line-height: 1.45; }
+      .cards-grid { grid-template-columns: 1fr; gap: 12px; }
+      .card { min-height: 0; padding: 18px; }
+      .split-container, #view-cert-editor .split-container, .tracker-layout, .rank-split { flex-direction: column; }
+      .split-container, .editor-pane, .preview-pane, .workspace-pane, #cert-pages, .main { min-width: 0; max-width: 100%; }
+      .editor-pane, .rank-split > .editor-pane, .preview-pane, .workspace-pane, .tracker-side { width: 100% !important; }
+      .preview-pane, .workspace-pane { min-height: 0; padding: 12px; }
+      .preview-toolbar { flex-wrap: wrap; align-items: center; }
+      .preview-actions { margin-left: auto; flex-shrink: 0; }
+      .action-btn-export, .card-btn { min-height: 40px; }
+      .editor-pane input, .editor-pane select, .editor-pane textarea,
+      .amount-calc input, .amount-calc select,
+      .workspace-pane input, .workspace-pane select, .workspace-pane textarea {
+        font-size: 16px;
+      }
+      .amount-calc-fields { grid-template-columns: 1fr; }
+      .radio-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+      .a4-sheet { padding: 18px 14px; min-height: 0; }
+      #cert-pages, #view-pay-order-editor .preview-pane { overflow-x: hidden; }
+      .tracker-wrapper { min-height: 0; max-height: 62vh; }
     }
     @page { size: A4 portrait; margin: 0; }
     @page cert-letter { size: A4 portrait; margin: 0; }
 
     @media print {
       html { zoom: 1 !important; }
+      #cert-pages .a4-paper, .pay-order-a4 { zoom: 1 !important; }
       html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; width: auto !important; height: auto !important; min-height: 0 !important; display: block !important; }
       #legal-admin-root, .main, #view-cert-editor, .split-container, .preview-pane, #cert-pages {
         display: block !important; overflow: visible !important; float: none !important; position: static !important;
@@ -467,6 +557,8 @@
 <body>
 <div id="legal-admin-root">
 
+  <div class="nav-backdrop no-print" onclick="closeNav()"></div>
+
   <aside class="sidebar no-print">
     <div>
       <div class="brand">
@@ -487,6 +579,9 @@
 
   <main class="main">
     <div class="top-header no-print">
+      <button type="button" class="nav-toggle" aria-label="開啟選單" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
       <div class="page-title">
         <h2 id="view-title">請選擇作業類型</h2>
         <p id="view-subtitle">客服部日常行政作業入口</p>
@@ -1121,7 +1216,23 @@
 
     const CURRENT_VIEW_KEY = 'admin-current-view';
 
+    function toggleNav() { document.body.classList.toggle('nav-open'); }
+    function closeNav() { document.body.classList.remove('nav-open'); }
+    function fitMobilePapers() {
+      const mobile = window.matchMedia('(max-width: 900px)').matches;
+      document.querySelectorAll('#cert-pages .a4-paper, .pay-order-a4').forEach(paper => {
+        if (!mobile) { paper.style.zoom = ''; return; }
+        const host = paper.parentElement;
+        if (!host || host.clientWidth < 20) return;
+        paper.style.zoom = '1';
+        const natural = paper.offsetWidth;
+        if (natural < 20) return;
+        paper.style.zoom = String(Math.min(1, host.clientWidth / natural));
+      });
+    }
+
     function switchView(viewName) {
+      closeNav();
       try { localStorage.setItem(CURRENT_VIEW_KEY, viewName); } catch (e) {}
 
       const show = (id, on, mode) => {
@@ -1150,6 +1261,8 @@
       } else if (viewName === 'tool-seo') {
         titleElem.textContent = '關鍵字排名過濾與追蹤'; subElem.textContent = '貼上排名、選擇日期欄、一鍵複製，以及【關鍵字完成率達程表】';
         initTracker();
+      } else if (viewName === 'tool-seal') {
+        titleElem.textContent = '用印單'; subElem.textContent = '搜博科技專用格式，公司名稱連動文件名稱與事由';
       } else if (viewName === 'tool-legal') {
         titleElem.textContent = '法務作業項目'; subElem.textContent = '存證信函、支付命令與相關法律文件管理';
       } else if (viewName === 'pay-order-editor') {
@@ -1162,6 +1275,7 @@
         titleElem.textContent = '存證名單整理'; subElem.textContent = '匯入催款報表，自動從【款項】抓取月份並篩選欠款滿 3 個月客戶';
       }
       mountAmountCalc(viewName);
+      requestAnimationFrame(fitMobilePapers);
     }
 
     function restoreView() {
@@ -2386,6 +2500,7 @@
       const status = document.getElementById('cert-layout-status');
       status.dataset.error = String(oversized);
       status.textContent = oversized ? '寄收件人資料超出公版固定欄位，請縮短名稱或地址後再列印。' : '共 ' + count + ' 頁；每頁 20 格 × 10 行，依 Word 公版排列。';
+      requestAnimationFrame(fitMobilePapers);
     }
     async function printCert() {
       await document.fonts.ready;
@@ -2398,6 +2513,11 @@
       window.print();
     }
     document.fonts.ready.then(paginateCert);
+    window.addEventListener('resize', fitMobilePapers);
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('#cert-pages .a4-paper, .pay-order-a4').forEach(paper => { paper.style.zoom = ''; });
+    });
+    window.addEventListener('afterprint', fitMobilePapers);
 
     /* ================= 存證金額試算（與 Excel 相同公式） ================= */
     let calcChargeDirty = false;
